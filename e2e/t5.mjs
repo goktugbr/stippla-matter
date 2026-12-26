@@ -1,0 +1,2 @@
+import { start } from './kit.mjs'; import { readFileSync } from 'node:fs';
+const { b, p, shot, errs } = await start(); const d = [...readFileSync('/tmp/s/photo.jpg')]; await p.evaluate(d => stp.load([{ name: 'taş.jpg', path: null, data: new Uint8Array(d) }]), d); await p.waitForTimeout(4000); await shot('photo1'); await p.getByRole('button', { name: 'Height', exact: true }).click(); await shot('photo2'); await p.getByRole('button', { name: 'Open as nodes' }).click(); await p.waitForTimeout(1500); await shot('photo3'); console.log('errs', errs()); await b.close();

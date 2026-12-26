@@ -1,0 +1,6 @@
+import { start } from './kit.mjs';
+const { b, p, shot, errs } = await start(); await p.evaluate(() => { stp.bakeQ.size = 256; stp.bakeQ.samples = 8; }); const drag = async pts => { await p.mouse.move(...pts[0]); await p.mouse.down(); for (const q of pts.slice(1)) { await p.mouse.move(...q, { steps: 4 }); await p.waitForTimeout(60); } await p.mouse.up(); };
+await p.getByRole('button', { name: 'Paint a 3D model' }).click(); await shot('paint0'); await p.locator('.hero').getByRole('button', { name: 'Add object' }).click(); await p.getByRole('menuitem', { name: 'Chair' }).click(); await p.waitForTimeout(2500); await shot('paint1');
+await p.locator('.mt[data-key]').nth(6).click(); await p.waitForTimeout(2500); await p.getByRole('button', { name: 'Add paint layer' }).click(); await p.waitForTimeout(600); await drag([[620, 420], [700, 440], [780, 420]]); await p.waitForTimeout(1500); await shot('paint2');
+await p.getByRole('button', { name: 'Add fill layer' }).click(); await p.getByRole('button', { name: 'Add mask' }).click(); await p.getByRole('menuitem', { name: 'Worn edges' }).click(); await p.waitForTimeout(6000); await shot('paint3');
+await p.keyboard.press('Control+z'); await p.keyboard.press('Control+z'); await p.waitForTimeout(600); await shot('paint4'); console.log('errs', errs()); await b.close();

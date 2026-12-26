@@ -1,0 +1,23 @@
+{
+  "apps": [
+    {
+      "id": "matter",
+      "name": "Matter",
+      "tile": "ma",
+      "tagline": {
+        "en": "Materials, 3D painting and rendering",
+        "tr": "Malzeme, 3D boyama ve render",
+        "de": "Materialien, 3D-Malen und Rendern"
+      },
+      "license": "GPL-3.0",
+      "install": {
+        "type": "nsis",
+        "builds": "Matter-builds",
+        "pattern": "^Stippla Matter_(\\d+(?:\\.\\d+)+)_x64-setup(?:-(\\d+))?\\.exe$",
+        "product": "Stippla Matter",
+        "target": "Apps/Matter"
+      }
+    }
+  ],
+  "addons": []
+}
